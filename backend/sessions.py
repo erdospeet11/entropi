@@ -31,6 +31,7 @@ class TurnInput(BaseModel):
     choice: int | None = None
     narration: str | None = None
     summary: str | None = None
+    payload: TurnPayload | None = None
 
     @model_validator(mode="after")
     def one_action(self) -> "TurnInput":
@@ -101,7 +102,7 @@ def create_session() -> SessionStart:
 
 
 def complete_turn(state: GameState, action: str) -> TurnPayload:
-    """Stand-in reply until llama.cpp is connected. The action is the player line or chosen text."""
+    """Stand-in reply for a turn that did not bring its own payload."""
 
     heading_north = action.casefold() == "follow the path north"
     sentence = action[0].lower() + action[1:]
@@ -139,9 +140,12 @@ def take_turn(session_id: str, turn: TurnInput) -> TurnResult:
     if stored is None:
         raise KeyError(session_id)
     action = action_from(stored.choices, turn)
-    payload = TurnPayload.model_validate(completion(stored.state, action))
-    if turn.narration is not None:
-        payload = payload.model_copy(update={"narration": turn.narration})
+    if turn.payload is not None:
+        payload = turn.payload
+    else:
+        payload = TurnPayload.model_validate(completion(stored.state, action))
+        if turn.narration is not None:
+            payload = payload.model_copy(update={"narration": turn.narration})
     state = apply_turn(stored.state, payload)
     entry = turn.summary if turn.summary is not None else payload.narration
     state = state.model_copy(update={"timeline": [*state.timeline, entry]})

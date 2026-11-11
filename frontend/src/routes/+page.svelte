@@ -34,12 +34,8 @@
 		sending = true;
 		turnError = '';
 		try {
-			const told = await narrateTurn(game, said, prior);
-			const turn = await takeTurn(fetch, data.id, {
-				text: said,
-				narration: told.narration,
-				summary: told.summary
-			});
+			const payload = await narrateTurn(game, said, prior);
+			const turn = await takeTurn(fetch, data.id, { text: said, payload });
 			game = turn.state;
 			messages = [...messages, { role: 'narration', text: turn.narration }];
 			line = '';

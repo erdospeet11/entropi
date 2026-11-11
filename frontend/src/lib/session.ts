@@ -1,3 +1,7 @@
+import type { TurnPayload } from '#lib/webllm/reply.ts';
+
+export type { TurnPayload };
+
 export type GameState = {
 	name: string;
 	health: number;
@@ -64,7 +68,7 @@ function viewFrom(body: TurnBody): TurnView {
 export async function takeTurn(
 	fetch: typeof globalThis.fetch,
 	id: string,
-	action: { text: string; narration?: string; summary?: string } | { choice: number }
+	action: { text: string; payload: TurnPayload } | { choice: number }
 ): Promise<TurnView> {
 	let response: Response;
 	try {

@@ -108,6 +108,72 @@ class TurnTests(unittest.TestCase):
         self.assertEqual(body["state"]["inventory"], ["Rusty sword", "Heal potion", "Rope"])
         self.assertEqual(body["state"]["timeline"][-1], "The lantern swings as you step forward.")
 
+    def test_supplied_payload_is_applied_without_the_stub(self) -> None:
+        response = self.client.post(
+            f"/sessions/{self.session_id}/turns",
+            json={
+                "text": "I search for food",
+                "payload": {
+                    "narration": "  You find bitter berries under the ferns.  ",
+                    "choices": ["Eat them", "Pocket them"],
+                    "state_delta": {
+                        "health": 50,
+                        "hunger": -1,
+                        "location": None,
+                        "add_items": ["Bitter berries"],
+                        "remove_items": [],
+                    },
+                    "visual_key": "not_a_place",
+                },
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(self.actions, [])
+        self.assertEqual(body["payload"]["narration"], "You find bitter berries under the ferns.")
+        self.assertEqual(body["payload"]["choices"], ["Eat them", "Pocket them"])
+        self.assertIsNone(body["payload"]["visual_key"])
+        self.assertEqual(body["state"]["health"], 10)
+        self.assertEqual(body["state"]["hunger"], 2)
+        self.assertEqual(body["state"]["location"], "Forest clearing")
+        self.assertEqual(
+            body["state"]["inventory"],
+            ["Rusty sword", "Heal potion", "Bitter berries"],
+        )
+        self.assertEqual(body["state"]["visual_key"], "forest_clearing")
+        self.assertEqual(
+            body["state"]["timeline"],
+            ["You find bitter berries under the ferns."],
+        )
+        self.assertEqual(sessions.SESSIONS[self.session_id].choices, ["Eat them", "Pocket them"])
+
+    def test_invalid_payload_leaves_the_session_unchanged(self) -> None:
+        response = self.client.post(
+            f"/sessions/{self.session_id}/turns",
+            json={
+                "text": "I search for food",
+                "payload": {
+                    "narration": "You find berries.",
+                    "choices": ["Wait"],
+                    "state_delta": {
+                        "health": 0,
+                        "hunger": -1,
+                        "location": None,
+                        "add_items": [],
+                        "remove_items": [],
+                    },
+                    "visual_key": "forest_clearing",
+                },
+            },
+        )
+
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(self.actions, [])
+        self.assertEqual(sessions.SESSIONS[self.session_id].state.hunger, 3)
+        self.assertEqual(sessions.SESSIONS[self.session_id].state.health, 10)
+        self.assertEqual(sessions.SESSIONS[self.session_id].state.timeline, [])
+
     def test_supplied_narration_is_what_gets_stored(self) -> None:
         response = self.client.post(
             f"/sessions/{self.session_id}/turns",

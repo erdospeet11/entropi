@@ -1,30 +1,83 @@
 import { expect, it } from 'vitest';
-import { splitReply } from './reply';
+import { parseTurnReply } from './reply';
 
-it('keeps a short summary and the scene apart', () => {
-	const told = splitReply(
-		'You found bitter berries.\n\nYou kneel by the ferns and find a handful of bitter berries. They stain your fingers.'
-	);
+const payload = {
+	narration: 'You kneel by the ferns and find a handful of bitter berries.',
+	choices: ['Eat the berries', 'Pocket the berries'],
+	state_delta: {
+		health: 0,
+		hunger: -1,
+		location: null,
+		add_items: ['Bitter berries'],
+		remove_items: []
+	},
+	visual_key: 'forest_clearing'
+};
 
-	expect(told).toEqual({
-		summary: 'You found bitter berries.',
-		narration:
-			'You kneel by the ferns and find a handful of bitter berries. They stain your fingers.'
-	});
+it('reads a turn payload', () => {
+	expect(parseTurnReply(JSON.stringify(payload))).toEqual(payload);
 });
 
-it('keeps a long summary to its first short clause', () => {
-	const told = splitReply(
-		'You scan the surrounding area, your eyes adjusting to the dim light of the forest as you search.\n\nYou kneel and find berries.'
-	);
+it('reads a payload wrapped in prose or a fence', () => {
+	const fenced = '```json\n' + JSON.stringify(payload) + '\n```';
+	const surrounded = `Here is the turn.\n${JSON.stringify(payload)}\nDone.`;
 
-	expect(told?.summary).toBe('You scan the surrounding area.');
-	expect(told?.narration).toBe('You kneel and find berries.');
+	expect(parseTurnReply(fenced)).toEqual(payload);
+	expect(parseTurnReply(surrounded)).toEqual(payload);
 });
 
-it('uses the first sentence when the reply is one block', () => {
-	const told = splitReply('You find berries. The raven watches.');
+it('trims text and drops an unknown picture key', () => {
+	const told = parseTurnReply(
+		JSON.stringify({
+			...payload,
+			narration: '  You find berries.  ',
+			choices: [' Eat them ', ' Leave them '],
+			visual_key: 'not_a_place'
+		})
+	);
 
-	expect(told?.summary).toBe('You find berries.');
-	expect(told?.narration).toBe('You find berries. The raven watches.');
+	expect(told?.narration).toBe('You find berries.');
+	expect(told?.choices).toEqual(['Eat them', 'Leave them']);
+	expect(told?.visual_key).toBeNull();
+});
+
+it('rejects a reply that is not the contract', () => {
+	expect(parseTurnReply('')).toBeNull();
+	expect(parseTurnReply('You find berries.')).toBeNull();
+	expect(parseTurnReply('{')).toBeNull();
+	expect(parseTurnReply(JSON.stringify({ ...payload, note: 'extra' }))).toBeNull();
+	expect(parseTurnReply(JSON.stringify({ ...payload, narration: '   ' }))).toBeNull();
+	expect(parseTurnReply(JSON.stringify({ ...payload, choices: ['Wait'] }))).toBeNull();
+	expect(
+		parseTurnReply(
+			JSON.stringify({
+				...payload,
+				choices: ['North', 'South', 'East', 'West']
+			})
+		)
+	).toBeNull();
+	expect(
+		parseTurnReply(
+			JSON.stringify({
+				...payload,
+				state_delta: { ...payload.state_delta, health: 1.5 }
+			})
+		)
+	).toBeNull();
+	expect(
+		parseTurnReply(
+			JSON.stringify({
+				...payload,
+				state_delta: { ...payload.state_delta, location: '   ' }
+			})
+		)
+	).toBeNull();
+	expect(
+		parseTurnReply(
+			JSON.stringify({
+				...payload,
+				state_delta: { ...payload.state_delta, add_items: [''] }
+			})
+		)
+	).toBeNull();
 });
