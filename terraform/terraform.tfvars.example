@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars only if you need to override a default.
+# terraform.tfvars is gitignored. Do not put registry passwords or tokens in git.
+#
+# expected_hostname   = "fedora"
+# expected_os_name    = "Fedora Linux"
+# expected_os_version = "43"
+# expected_arch       = "x86_64"
+# models_dir          = "/home/petererdos/Documents/PROJECTS/entropi/models"
+# gguf_filename       = "model.gguf"
+# podman_uid          = "1000"
+# api_port            = 8000
+# llama_port          = 8080
