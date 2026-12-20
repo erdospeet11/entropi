@@ -1,4 +1,4 @@
-import type { GameState } from '#lib/session.ts';
+import type { GameState, GenreBrief } from '#lib/session.ts';
 import { withEngine } from '#lib/webllm/engine.ts';
 import { parseTurnReply, VISUAL_KEYS, type TurnPayload } from '#lib/webllm/reply.ts';
 
@@ -14,12 +14,34 @@ const FAILED = 'The storyteller could not answer.';
 export async function narrateTurn(
 	state: GameState,
 	action: string,
-	history: TranscriptLine[]
+	history: TranscriptLine[],
+	genre: GenreBrief
+): Promise<TurnPayload> {
+	return complete(state, genre, history, action, false);
+}
+
+export async function narrateOpening(state: GameState, genre: GenreBrief): Promise<TurnPayload> {
+	const settings = genre.typical_settings.join('; ');
+	const archetypes = genre.protagonist_archetypes.join('; ');
+	const action = [
+		'Write the opening scene. There is no player action yet.',
+		`Use one of these settings: ${settings}.`,
+		`The protagonist is one of: ${archetypes}.`
+	].join(' ');
+	return complete(state, genre, [], action, true);
+}
+
+async function complete(
+	state: GameState,
+	genre: GenreBrief,
+	history: TranscriptLine[],
+	action: string,
+	opening: boolean
 ): Promise<TurnPayload> {
 	try {
 		return await withEngine(async (engine) => {
 			const messages = [
-				{ role: 'system' as const, content: instructions(state) },
+				{ role: 'system' as const, content: instructions(state, genre, opening) },
 				...history.slice(-6).map((line) => ({
 					role: line.role === 'player' ? ('user' as const) : ('assistant' as const),
 					content: line.text
@@ -46,10 +68,12 @@ export async function narrateTurn(
 	}
 }
 
-function instructions(state: GameState): string {
+function instructions(state: GameState, genre: GenreBrief, opening: boolean): string {
 	const carried = state.inventory.join(', ') || 'nothing';
 	const pictures = VISUAL_KEYS.join(', ');
-	return [
+	const required = genre.required_elements.join('; ');
+	const forbidden = genre.forbidden_elements.join('; ');
+	const lines = [
 		'You narrate a text adventure. Return only one JSON object, with no markdown and no other text.',
 		'Keys, in this order: narration, choices, state_delta, visual_key.',
 		'narration is two to four sentences that continue from the player.',
@@ -58,6 +82,19 @@ function instructions(state: GameState): string {
 		'Use 0, null, and empty arrays when that part does not change.',
 		`visual_key is one of ${pictures}, or null.`,
 		`The player is at ${state.location}. Health ${state.health} of ${state.health_max}. Hunger ${state.hunger} of ${state.hunger_max}. Carrying ${carried}.`,
-		'The narration may mention only changes that appear in state_delta. Do not mention health or hunger numbers.'
-	].join(' ');
+		'The narration may mention only changes that appear in state_delta. Do not mention health or hunger numbers.',
+		`Genre: ${genre.name}.`,
+		`tone_guidelines: ${genre.tone_guidelines}`,
+		`required_elements: ${required}`,
+		`forbidden_elements: ${forbidden}`
+	];
+	if (opening) {
+		lines.push(
+			`typical_settings: ${genre.typical_settings.join('; ')}`,
+			`protagonist_archetypes: ${genre.protagonist_archetypes.join('; ')}`,
+			'This is the opening scene. Place the story in one typical setting and use one protagonist archetype.'
+		);
+		lines[2] = 'narration is two to four sentences that open the story.';
+	}
+	return lines.join(' ');
 }

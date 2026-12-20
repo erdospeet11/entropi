@@ -14,6 +14,16 @@ export type GameState = {
 	visual_key: string | null;
 };
 
+export type GenreBrief = {
+	id: string;
+	name: string;
+	tone_guidelines: string;
+	required_elements: string[];
+	forbidden_elements: string[];
+	typical_settings: string[];
+	protagonist_archetypes: string[];
+};
+
 const API_URL = 'http://127.0.0.1:8000';
 
 export type TurnView = {
@@ -24,6 +34,8 @@ export type TurnView = {
 
 export type StartedGame = TurnView & {
 	id: string;
+	genre: string | null;
+	brief: GenreBrief | null;
 };
 
 type TurnBody = {
@@ -31,18 +43,64 @@ type TurnBody = {
 	state: GameState;
 };
 
-export async function startGame(fetch: typeof globalThis.fetch): Promise<StartedGame> {
+type StartBody = TurnBody & {
+	id: string;
+	genre?: string | null;
+	brief?: GenreBrief | null;
+};
+
+export function seedState(brief: GenreBrief): GameState {
+	return {
+		name: 'Wanderer',
+		health: 10,
+		health_max: 10,
+		hunger: 3,
+		hunger_max: 10,
+		location: brief.typical_settings[0] ?? 'Forest clearing',
+		inventory: ['Rusty sword', 'Heal potion'],
+		timeline: [],
+		visual_key: 'forest_clearing'
+	};
+}
+
+export async function listGenres(fetch: typeof globalThis.fetch): Promise<GenreBrief[]> {
 	let response: Response;
 	try {
-		response = await fetch(`${API_URL}/sessions`, { method: 'POST' });
+		response = await fetch(`${API_URL}/genres`);
+	} catch {
+		throw new Error('Could not load genres.');
+	}
+	if (!response.ok) {
+		throw new Error('Could not load genres.');
+	}
+	return (await response.json()) as GenreBrief[];
+}
+
+export async function startGame(
+	fetch: typeof globalThis.fetch,
+	genre: string,
+	payload?: TurnPayload
+): Promise<StartedGame> {
+	let response: Response;
+	try {
+		response = await fetch(`${API_URL}/sessions`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(payload ? { genre, payload } : { genre })
+		});
 	} catch {
 		throw new Error('Could not start a game.');
 	}
 	if (!response.ok) {
 		throw new Error('Could not start a game.');
 	}
-	const body = (await response.json()) as TurnBody & { id: string };
-	return { id: body.id, ...viewFrom(body) };
+	const body = (await response.json()) as StartBody;
+	return {
+		id: body.id,
+		genre: body.genre ?? genre,
+		brief: body.brief ?? null,
+		...viewFrom(body)
+	};
 }
 
 async function turnError(response: Response): Promise<string> {

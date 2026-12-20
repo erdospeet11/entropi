@@ -1,4 +1,6 @@
+import json
 from collections.abc import Callable
+from pathlib import Path
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, model_validator
@@ -7,19 +9,76 @@ from schemas import GameState, StateDelta, TurnPayload, apply_turn
 
 Completion = Callable[[GameState, str], TurnPayload | object]
 
+GENRE_DIR = Path(__file__).resolve().parent.parent / "prompts" / "genres"
+
+
+class GenreBrief(BaseModel):
+    id: str
+    name: str
+    tone_guidelines: str
+    required_elements: list[str]
+    forbidden_elements: list[str]
+    typical_settings: list[str]
+    protagonist_archetypes: list[str]
+
+
+def genre_label(genre_id: str) -> str:
+    return genre_id.replace("_", " ").capitalize()
+
+
+def load_genres() -> dict[str, GenreBrief]:
+    briefs: dict[str, GenreBrief] = {}
+    for path in sorted(GENRE_DIR.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        genre_id = path.stem
+        briefs[genre_id] = GenreBrief(
+            id=genre_id,
+            name=genre_label(genre_id),
+            tone_guidelines=data["tone_guidelines"],
+            required_elements=list(data["must_include"]["required_elements"]),
+            forbidden_elements=list(data["must_include"]["forbidden_elements"]),
+            typical_settings=list(data["typical_settings"]),
+            protagonist_archetypes=list(data["protagonist_archetypes"]),
+        )
+    return briefs
+
+
+GENRES = load_genres()
+
+
+def list_genres() -> list[GenreBrief]:
+    return list(GENRES.values())
+
+
+def genre_brief(genre_id: str) -> GenreBrief:
+    try:
+        return GENRES[genre_id]
+    except KeyError:
+        raise KeyError(genre_id) from None
+
 
 class StoredSession(BaseModel):
     state: GameState
     choices: list[str]
+    genre: str | None = None
 
 
 SESSIONS: dict[str, StoredSession] = {}
+
+
+class SessionCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    genre: str | None = None
+    payload: TurnPayload | None = None
 
 
 class SessionStart(BaseModel):
     id: str
     payload: TurnPayload
     state: GameState
+    genre: str | None = None
+    brief: GenreBrief | None = None
 
 
 class TurnInput(BaseModel):
@@ -61,13 +120,21 @@ class TurnResult(BaseModel):
     state: GameState
 
 
-def opening_payload() -> TurnPayload:
-    return TurnPayload(
-        narration=(
+def opening_payload(brief: GenreBrief | None = None) -> TurnPayload:
+    if brief is None:
+        narration = (
             "You woke up in the forest. A raven watched from a branch. "
             "You found a path heading north."
-        ),
-        choices=["Follow the path north", "Look around the clearing"],
+        )
+        choices = ["Follow the path north", "Look around the clearing"]
+    else:
+        setting = brief.typical_settings[0]
+        archetype = brief.protagonist_archetypes[0]
+        narration = f"{archetype}. The opening scene is set in {setting}."
+        choices = ["Look around", "Move on"]
+    return TurnPayload(
+        narration=narration,
+        choices=choices,
         state_delta=StateDelta(
             health=0,
             hunger=0,
@@ -79,26 +146,41 @@ def opening_payload() -> TurnPayload:
     )
 
 
-def starting_state() -> GameState:
+def starting_state(brief: GenreBrief | None = None) -> GameState:
+    location = brief.typical_settings[0] if brief is not None else "Forest clearing"
     return GameState(
         name="Wanderer",
         health=10,
         health_max=10,
         hunger=3,
         hunger_max=10,
-        location="Forest clearing",
+        location=location,
         inventory=["Rusty sword", "Heal potion"],
         timeline=[],
         visual_key="forest_clearing",
     )
 
 
-def create_session() -> SessionStart:
-    payload = opening_payload()
-    state = apply_turn(starting_state(), payload)
+def create_session(
+    genre: str | None = None,
+    payload: TurnPayload | None = None,
+) -> SessionStart:
+    brief = genre_brief(genre) if genre else None
+    opening = payload if payload is not None else opening_payload(brief)
+    state = apply_turn(starting_state(brief), opening)
     session_id = str(uuid4())
-    SESSIONS[session_id] = StoredSession(state=state, choices=list(payload.choices))
-    return SessionStart(id=session_id, payload=payload, state=state)
+    SESSIONS[session_id] = StoredSession(
+        state=state,
+        choices=list(opening.choices),
+        genre=brief.id if brief is not None else None,
+    )
+    return SessionStart(
+        id=session_id,
+        payload=opening,
+        state=state,
+        genre=brief.id if brief is not None else None,
+        brief=brief,
+    )
 
 
 def complete_turn(state: GameState, action: str) -> TurnPayload:

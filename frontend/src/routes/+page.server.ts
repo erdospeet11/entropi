@@ -1,23 +1,17 @@
-import { startGame } from '#lib/session.ts';
+import { listGenres } from '#lib/session.ts';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ fetch }) => {
 	try {
-		const game = await startGame(fetch);
+		const genres = await listGenres(fetch);
 		return {
-			id: game.id,
-			narration: game.narration,
-			choices: game.choices,
-			state: game.state,
+			genres,
 			loadError: ''
 		};
 	} catch (error) {
 		return {
-			id: null,
-			narration: '',
-			choices: [] as string[],
-			state: null,
-			loadError: error instanceof Error ? error.message : 'Could not start a game.'
+			genres: [],
+			loadError: error instanceof Error ? error.message : 'Could not load genres.'
 		};
 	}
 };
