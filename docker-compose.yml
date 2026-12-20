@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: .
+      target: api
+    ports:
+      - "8000:8000"
+    environment:
+      LLAMA_BASE_URL: http://llama:8080
+    volumes:
+      - chroma-data:/app/.chroma
+    restart: unless-stopped
+
+  llama:
+    build:
+      context: .
+      target: llama
+    ports:
+      - "8080:8080"
+    volumes:
+      # Put a GGUF on the host at ./models/model.gguf. Weights stay outside the image.
+      - ./models:/models:ro
+    restart: unless-stopped
+
+volumes:
+  chroma-data:

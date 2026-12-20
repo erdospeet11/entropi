@@ -2,3 +2,7 @@ __pycache__/
 .venv/
 .vscode/
 .chroma/
+models/*.gguf
+models/*.ggml
+*.gguf
+*.ggml

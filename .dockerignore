@@ -1,0 +1,12 @@
+.git
+.venv
+.chroma
+.vscode
+.cursor
+.claude
+frontend
+models
+**/__pycache__
+**/*.pyc
+*.gguf
+*.ggml
