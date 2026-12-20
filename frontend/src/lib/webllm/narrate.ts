@@ -31,6 +31,40 @@ export async function narrateOpening(state: GameState, genre: GenreBrief): Promi
 	return complete(state, genre, [], action, true);
 }
 
+const E2E_KEY = 'entropi-e2e';
+
+function e2eReply(opening: boolean): TurnPayload | null {
+	if (typeof localStorage === 'undefined' || localStorage.getItem(E2E_KEY) !== '1') {
+		return null;
+	}
+	if (opening) {
+		return {
+			narration: 'A floorboard creaks in the empty house.',
+			choices: ['Look around', 'Move on'],
+			state_delta: {
+				health: 0,
+				hunger: 0,
+				location: null,
+				add_items: [],
+				remove_items: []
+			},
+			visual_key: 'forest_clearing'
+		};
+	}
+	return {
+		narration: 'You look down the hallway. Dust shifts in the quiet room.',
+		choices: ['Continue', 'Wait'],
+		state_delta: {
+			health: 0,
+			hunger: 1,
+			location: null,
+			add_items: [],
+			remove_items: []
+		},
+		visual_key: null
+	};
+}
+
 async function complete(
 	state: GameState,
 	genre: GenreBrief,
@@ -38,6 +72,8 @@ async function complete(
 	action: string,
 	opening: boolean
 ): Promise<TurnPayload> {
+	const stub = e2eReply(opening);
+	if (stub) return stub;
 	try {
 		return await withEngine(async (engine) => {
 			const messages = [

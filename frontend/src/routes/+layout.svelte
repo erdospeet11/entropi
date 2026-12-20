@@ -15,6 +15,10 @@
 	});
 
 	onMount(() => {
+		if (localStorage.getItem('entropi-e2e') === '1') {
+			model = { ready: true, progress: 1, text: '', error: '' };
+			return;
+		}
 		let stop = () => {};
 		void import('#lib/webllm/engine.ts')
 			.then(({ preloadModel, watchModelLoad }) => {
