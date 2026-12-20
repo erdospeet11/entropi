@@ -68,7 +68,7 @@ function viewFrom(body: TurnBody): TurnView {
 export async function takeTurn(
 	fetch: typeof globalThis.fetch,
 	id: string,
-	action: { text: string; payload: TurnPayload } | { choice: number }
+	action: { text: string; payload: TurnPayload } | { choice: number; payload: TurnPayload }
 ): Promise<TurnView> {
 	let response: Response;
 	try {

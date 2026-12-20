@@ -14,10 +14,12 @@
 	let messages: TranscriptLine[] = $state(
 		data.narration ? [{ role: 'narration', text: data.narration }] : []
 	);
+	let choices: string[] = $state(data.choices);
 	let line = $state('');
 	let sending = $state(false);
 	let turnError = $state('');
 	let thread: HTMLElement | null = $state(null);
+	const locked = $derived(sending || !data.id);
 
 	$effect(() => {
 		messages;
@@ -25,26 +27,41 @@
 		thread?.scrollTo({ top: thread.scrollHeight });
 	});
 
-	async function send(raw: string) {
-		const said = raw.trim();
-		if (!said || sending || !data.id) return;
-		if (!game) return;
+	async function play(action: { text: string } | { choice: number }) {
+		if (sending || !data.id || !game) return;
+		const said = 'choice' in action ? (choices[action.choice] ?? '') : action.text.trim();
+		if (!said) return;
 		const prior = messages;
+		const priorChoices = choices;
 		messages = [...messages, { role: 'player', text: said }];
 		sending = true;
 		turnError = '';
 		try {
 			const payload = await narrateTurn(game, said, prior);
-			const turn = await takeTurn(fetch, data.id, { text: said, payload });
+			const turn = await takeTurn(
+				fetch,
+				data.id,
+				'choice' in action ? { choice: action.choice, payload } : { text: said, payload }
+			);
 			game = turn.state;
+			choices = turn.choices;
 			messages = [...messages, { role: 'narration', text: turn.narration }];
 			line = '';
 		} catch (error) {
 			messages = prior;
+			choices = priorChoices;
 			turnError = error instanceof Error ? error.message : 'Could not take a turn.';
 		} finally {
 			sending = false;
 		}
+	}
+
+	function send(raw: string) {
+		void play({ text: raw });
+	}
+
+	function choose(index: number) {
+		void play({ choice: index });
 	}
 
 	function onKeydown(event: KeyboardEvent) {
@@ -98,16 +115,31 @@
 			{/if}
 		</div>
 
+		{#if choices.length}
+			<div class="flex flex-wrap gap-2 border-t border-black p-4">
+				{#each choices as choice, index (index)}
+					<button
+						class="svelte-button"
+						type="button"
+						disabled={locked}
+						onclick={() => choose(index)}
+					>
+						{choice}
+					</button>
+				{/each}
+			</div>
+		{/if}
+
 		<form class="flex items-end gap-2 border-t border-black p-4" onsubmit={submit}>
 			<input
 				class="h-24 min-w-0 flex-1"
 				name="line"
 				type="text"
 				bind:value={line}
-				disabled={sending || !data.id}
+				disabled={locked}
 				onkeydown={onKeydown}
 			/>
-			<button class="h-10 svelte-button" type="submit" disabled={sending || !data.id}>button</button>
+			<button class="h-10 svelte-button" type="submit" disabled={locked}>button</button>
 		</form>
 	</main>
 
