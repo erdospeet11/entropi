@@ -1,6 +1,8 @@
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, ConfigDict, Field
 
+from retrieval import CanonHit, canon_prompt_lines, retrieve
 from sessions import (
     GenreBrief,
     SessionCreate,
@@ -30,6 +32,30 @@ def root() -> dict[str, str]:
 @app.get("/genres")
 def get_genres() -> list[GenreBrief]:
     return list_genres()
+
+
+class CanonQuery(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    action: str = ""
+    location: str = Field(min_length=1)
+    genre: str = Field(min_length=1)
+
+
+class CanonLookup(BaseModel):
+    hits: list[CanonHit]
+    canon_ids: list[str]
+    prompt_lines: list[str]
+
+
+@app.post("/canon/retrieve")
+def post_canon(body: CanonQuery) -> CanonLookup:
+    hits = retrieve(body.action, body.location, body.genre)
+    return CanonLookup(
+        hits=hits,
+        canon_ids=[hit.id for hit in hits],
+        prompt_lines=canon_prompt_lines(hits),
+    )
 
 
 @app.post("/sessions", status_code=201)

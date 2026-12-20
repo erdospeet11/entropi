@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "id": "horror.place.hollow_house",
+      "kind": "place",
+      "name": "Hollow House",
+      "text": "Hollow House stands at the end of Alder Lane in the town of Mere. The attic stairs end at a bricked wall."
+    },
+    {
+      "id": "horror.place.mere_chapel",
+      "kind": "place",
+      "name": "Mere Chapel",
+      "text": "Mere Chapel sits below the reservoir road. Its bell rope was cut in 1974 and has not been replaced."
+    },
+    {
+      "id": "horror.place.alder_reservoir",
+      "kind": "place",
+      "name": "Alder Reservoir",
+      "text": "Alder Reservoir covers the old village green. On still nights the waterline shows a second chapel roof."
+    },
+    {
+      "id": "horror.faction.mere_watch",
+      "kind": "faction",
+      "name": "Mere Watch",
+      "text": "The Mere Watch keeps the lane lamps lit and refuses to enter Hollow House after dusk."
+    },
+    {
+      "id": "horror.faction.reservoir_office",
+      "kind": "faction",
+      "name": "Reservoir Office",
+      "text": "The Reservoir Office holds the only keys to the spillway hut. Clerks there deny that the village green is underwater."
+    },
+    {
+      "id": "horror.rule.house_counts",
+      "kind": "rule",
+      "name": "The house counts guests",
+      "text": "Hollow House keeps the same number of chairs as living guests. An extra chair means someone who should not be there."
+    },
+    {
+      "id": "horror.rule.bell_silence",
+      "kind": "rule",
+      "name": "The chapel bell stays silent",
+      "text": "Mere Chapel has no working bell. A ringing bell in Mere is not the chapel bell."
+    },
+    {
+      "id": "horror.rule.names_in_water",
+      "kind": "rule",
+      "name": "Do not speak names over the reservoir",
+      "text": "A name spoken over Alder Reservoir is answered from the water. Locals use titles there, never given names."
+    }
+  ]
+}

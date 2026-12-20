@@ -69,6 +69,10 @@ class TurnPayload(BaseModel):
     choices: list[str] = Field(min_length=2, max_length=3)
     state_delta: StateDelta
     visual_key: str | None = Field(description="A known picture key, or null when the key is unknown.")
+    canon_ids: list[str] = Field(
+        default_factory=list,
+        description="Stable ids of the canon entries injected into this turn.",
+    )
 
     @field_validator("narration")
     @classmethod
@@ -93,6 +97,17 @@ class TurnPayload(BaseModel):
                 raise ValueError("choice must not be blank")
             cleaned.append(text)
         return cleaned
+
+    @field_validator("canon_ids")
+    @classmethod
+    def canon_ids_are_present(cls, value: list[str]) -> list[str]:
+        ids: list[str] = []
+        for item in value:
+            canon_id = item.strip()
+            if not canon_id:
+                raise ValueError("canon id must not be empty")
+            ids.append(canon_id)
+        return ids
 
 
 class GameState(BaseModel):

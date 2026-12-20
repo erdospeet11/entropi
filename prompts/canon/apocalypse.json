@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "id": "apocalypse.place.relay_hill",
+      "kind": "place",
+      "name": "Relay Hill",
+      "text": "Relay Hill holds the last civil-defense mast still answering. The access road is blocked by a jackknifed tanker."
+    },
+    {
+      "id": "apocalypse.place.south_shelter",
+      "kind": "place",
+      "name": "South Shelter",
+      "text": "South Shelter sits under the municipal garage. Its air plant has nineteen hours of filters left."
+    },
+    {
+      "id": "apocalypse.place.evacuation_span",
+      "kind": "place",
+      "name": "Evacuation Span",
+      "text": "Evacuation Span is the only bridge still carrying traffic out of the basin. Army engineers have wired the far pier."
+    },
+    {
+      "id": "apocalypse.faction.civil_net",
+      "kind": "faction",
+      "name": "Civil Net",
+      "text": "Civil Net still broadcasts from Relay Hill. Net operators will not give the shelter list over an open channel."
+    },
+    {
+      "id": "apocalypse.faction.span_engineers",
+      "kind": "faction",
+      "name": "Span Engineers",
+      "text": "The Span Engineers hold Evacuation Span. They will drop the far pier if the basin is lost."
+    },
+    {
+      "id": "apocalypse.rule.filter_hours",
+      "kind": "rule",
+      "name": "South Shelter filters are finite",
+      "text": "South Shelter cannot run past its remaining filter hours. Extra people shorten that clock."
+    },
+    {
+      "id": "apocalypse.rule.span_charge",
+      "kind": "rule",
+      "name": "The span can be dropped",
+      "text": "Evacuation Span is wired to drop. Once the engineers blow the far pier, the basin has no road out."
+    },
+    {
+      "id": "apocalypse.rule.closed_channel",
+      "kind": "rule",
+      "name": "Shelter lists stay off open radio",
+      "text": "Civil Net will not read shelter locations on an open channel. Asking on air marks the caller."
+    }
+  ]
+}

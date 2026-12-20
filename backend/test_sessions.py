@@ -17,6 +17,7 @@ FIXED_TURN = {
         "remove_items": ["2 coins"],
     },
     "visual_key": "forest_path",
+    "canon_ids": [],
 }
 
 

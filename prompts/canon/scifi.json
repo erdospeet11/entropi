@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "id": "scifi.place.kepler_dock",
+      "kind": "place",
+      "name": "Kepler Dock",
+      "text": "Kepler Dock is the only civilian berth above Helios Gate. Dock law forbids live weapons past the inner ring."
+    },
+    {
+      "id": "scifi.place.helios_gate",
+      "kind": "place",
+      "name": "Helios Gate",
+      "text": "Helios Gate is the jump station that links the inner colonies. Its transit clocks run eleven minutes behind ship time."
+    },
+    {
+      "id": "scifi.place.mira_well",
+      "kind": "place",
+      "name": "Mira Well",
+      "text": "Mira Well is a flooded research shaft on the moonlet Cinder. The water conducts the old survey current."
+    },
+    {
+      "id": "scifi.faction.helix_compact",
+      "kind": "faction",
+      "name": "Helix Compact",
+      "text": "The Helix Compact licenses every jump drive and audits colony clinics. Compact inspectors wear a white helix pin."
+    },
+    {
+      "id": "scifi.faction.dock_union",
+      "kind": "faction",
+      "name": "Kepler Dock Union",
+      "text": "The Kepler Dock Union controls cargo cranes and the night shift. A union chit opens the service lifts."
+    },
+    {
+      "id": "scifi.rule.no_jump_in_well",
+      "kind": "rule",
+      "name": "No jump inside a gravity well",
+      "text": "A jump drive cannot fire inside a gravity well. Ships must clear Helios Gate before a jump."
+    },
+    {
+      "id": "scifi.rule.helix_clinic",
+      "kind": "rule",
+      "name": "Clinic records belong to Helix",
+      "text": "Helix Compact owns colony clinic records. A medic cannot erase a gene-edit log."
+    },
+    {
+      "id": "scifi.rule.mira_current",
+      "kind": "rule",
+      "name": "Mira Well current",
+      "text": "Bare skin in Mira Well takes the survey current. Anyone entering the shaft wears an insulated suit."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "id": "postapocaliptic.place.salt_market",
+      "kind": "place",
+      "name": "Salt Market",
+      "text": "Salt Market meets on the dry lakebed every ten days. Water is priced in sealed tins, never in promises."
+    },
+    {
+      "id": "postapocaliptic.place.cistern_hold",
+      "kind": "place",
+      "name": "Cistern Hold",
+      "text": "Cistern Hold is a fortified pump station. The inner hatch opens only for people the lookout can name."
+    },
+    {
+      "id": "postapocaliptic.place.glass_highway",
+      "kind": "place",
+      "name": "Glass Highway",
+      "text": "Glass Highway is the fused interstate east of the ruins. Night travel there draws scavengers to headlight glare."
+    },
+    {
+      "id": "postapocaliptic.faction.cistern_watch",
+      "kind": "faction",
+      "name": "Cistern Watch",
+      "text": "The Cistern Watch holds the pump and the water ledger. Watch members wear a tin tag on a cord."
+    },
+    {
+      "id": "postapocaliptic.faction.salt_brokers",
+      "kind": "faction",
+      "name": "Salt Brokers",
+      "text": "Salt Brokers set market prices and keep the ten-day calendar. A broker's knot on a tin means the measure is honest."
+    },
+    {
+      "id": "postapocaliptic.rule.named_entry",
+      "kind": "rule",
+      "name": "Cistern Hold opens for named people",
+      "text": "Cistern Hold does not open for strangers. A visitor needs a name the lookout already knows."
+    },
+    {
+      "id": "postapocaliptic.rule.tin_water",
+      "kind": "rule",
+      "name": "Water is sold in sealed tins",
+      "text": "At Salt Market, water changes hands only in sealed tins. An opened tin cannot be resold as full."
+    },
+    {
+      "id": "postapocaliptic.rule.no_night_lights",
+      "kind": "rule",
+      "name": "No headlights on Glass Highway",
+      "text": "Headlights on Glass Highway at night draw scavengers. Travelers walk that road dark or not at all."
+    }
+  ]
+}

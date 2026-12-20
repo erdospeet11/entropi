@@ -37,6 +37,7 @@ class TurnPayloadTests(unittest.TestCase):
         self.assertEqual(two.state_delta.add_items, [])
         self.assertEqual(two.state_delta.remove_items, [])
         self.assertEqual(two.visual_key, "forest_path")
+        self.assertEqual(two.canon_ids, [])
 
     def test_location_null_means_stay(self) -> None:
         delta = payload()["state_delta"]

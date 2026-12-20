@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "id": "cold_war_spy_setting.place.bahnhof_west",
+      "kind": "place",
+      "name": "Bahnhof West",
+      "text": "Bahnhof West is the last western platform before the sector gate. Locker 18 is emptied every Thursday."
+    },
+    {
+      "id": "cold_war_spy_setting.place.cafe_adler",
+      "kind": "place",
+      "name": "Cafe Adler",
+      "text": "Cafe Adler faces the canal in Kreuzberg. The window table is reserved for people who do not want to be overheard by the room."
+    },
+    {
+      "id": "cold_war_spy_setting.place.safehouse_linden",
+      "kind": "place",
+      "name": "Linden Safehouse",
+      "text": "The Linden Safehouse is a third-floor flat above a closed cobbler. The street door sticks unless lifted."
+    },
+    {
+      "id": "cold_war_spy_setting.faction.western_desk",
+      "kind": "faction",
+      "name": "Western Desk",
+      "text": "Western Desk runs couriers through Bahnhof West. Desk officers use rail tickets as one-time pads."
+    },
+    {
+      "id": "cold_war_spy_setting.faction.canal_circle",
+      "kind": "faction",
+      "name": "Canal Circle",
+      "text": "The Canal Circle sells copies of both sides' traffic. Circle brokers never keep a written ledger."
+    },
+    {
+      "id": "cold_war_spy_setting.rule.locker_thursday",
+      "kind": "rule",
+      "name": "Locker 18 is emptied Thursday",
+      "text": "A dead drop in Bahnhof West locker 18 is gone after Thursday noon, collected or burned."
+    },
+    {
+      "id": "cold_war_spy_setting.rule.no_names_adler",
+      "kind": "rule",
+      "name": "No true names at Cafe Adler",
+      "text": "Contacts at Cafe Adler use cover names. A true name spoken there ends the meeting."
+    },
+    {
+      "id": "cold_war_spy_setting.rule.lift_the_door",
+      "kind": "rule",
+      "name": "Lift the Linden door",
+      "text": "The Linden Safehouse street door opens only if lifted. Forcing it marks the flat as burned."
+    }
+  ]
+}

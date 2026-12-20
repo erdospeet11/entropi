@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "id": "urban_fantasy.place.marlow_market",
+      "kind": "place",
+      "name": "Marlow Market",
+      "text": "Marlow Market is a night bazaar under the 8th Street viaduct. Stall lights stay on only while a bargain is unpaid."
+    },
+    {
+      "id": "urban_fantasy.place.red_line_annex",
+      "kind": "place",
+      "name": "Red Line Annex",
+      "text": "The Red Line Annex is a closed subway spur. Trains skip it unless a passenger pays in river glass."
+    },
+    {
+      "id": "urban_fantasy.place.brick_laundry",
+      "kind": "place",
+      "name": "Brick Laundry",
+      "text": "Brick Laundry on Pell Street is a front for the city ward-office. The dryers hide a stair to the understreet."
+    },
+    {
+      "id": "urban_fantasy.faction.ward_office",
+      "kind": "faction",
+      "name": "Ward Office",
+      "text": "The Ward Office licenses street magic and fines unregistered workings. Clerks stamp permits with a copper moth."
+    },
+    {
+      "id": "urban_fantasy.faction.river_court",
+      "kind": "faction",
+      "name": "River Court",
+      "text": "The River Court settles debts among the hidden houses. Its advocates meet only on moving water."
+    },
+    {
+      "id": "urban_fantasy.rule.veil_holds",
+      "kind": "rule",
+      "name": "The veil holds in public",
+      "text": "Open magic in a crowded street draws Ward Office notice. Workings stay small unless the veil is already torn."
+    },
+    {
+      "id": "urban_fantasy.rule.glass_fare",
+      "kind": "rule",
+      "name": "Annex fare is river glass",
+      "text": "The Red Line Annex accepts river glass, not cash or transit cards."
+    },
+    {
+      "id": "urban_fantasy.rule.unpaid_stall",
+      "kind": "rule",
+      "name": "Unpaid bargains keep the lights on",
+      "text": "A Marlow Market stall stays lit until the bargain is paid. Walking away leaves the debt with the buyer."
+    }
+  ]
+}

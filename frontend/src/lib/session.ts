@@ -24,6 +24,20 @@ export type GenreBrief = {
 	protagonist_archetypes: string[];
 };
 
+export type CanonHit = {
+	id: string;
+	genre: string;
+	kind: string;
+	name: string;
+	text: string;
+};
+
+export type CanonLookup = {
+	hits: CanonHit[];
+	canon_ids: string[];
+	prompt_lines: string[];
+};
+
 const API_URL = 'http://127.0.0.1:8000';
 
 export type TurnView = {
@@ -61,6 +75,27 @@ export function seedState(brief: GenreBrief): GameState {
 		timeline: [],
 		visual_key: 'forest_clearing'
 	};
+}
+
+export async function retrieveCanon(
+	genre: string,
+	action: string,
+	location: string
+): Promise<CanonLookup> {
+	let response: Response;
+	try {
+		response = await fetch(`${API_URL}/canon/retrieve`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ genre, action, location })
+		});
+	} catch {
+		throw new Error('Could not look up canon.');
+	}
+	if (!response.ok) {
+		throw new Error('Could not look up canon.');
+	}
+	return (await response.json()) as CanonLookup;
 }
 
 export async function listGenres(fetch: typeof globalThis.fetch): Promise<GenreBrief[]> {

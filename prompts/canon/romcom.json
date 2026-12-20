@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "id": "romcom.place.june_cafe",
+      "kind": "place",
+      "name": "June Cafe",
+      "text": "June Cafe keeps a corner table that regulars treat as reserved after 8 a.m. The espresso machine sticks on the second shot."
+    },
+    {
+      "id": "romcom.place.hart_books",
+      "kind": "place",
+      "name": "Hart Books",
+      "text": "Hart Books is the narrow shop across from June Cafe. The upstairs room is used for readings on Fridays."
+    },
+    {
+      "id": "romcom.place.lily_roof",
+      "kind": "place",
+      "name": "Lily Roof",
+      "text": "Lily Roof is the shared terrace above Hart Books. The door code is the shop's founding year, 1998."
+    },
+    {
+      "id": "romcom.faction.cafe_regulars",
+      "kind": "faction",
+      "name": "June Regulars",
+      "text": "The June Regulars keep the corner table and notice every new face. They trade gossip, not secrets that would actually hurt someone."
+    },
+    {
+      "id": "romcom.faction.hart_staff",
+      "kind": "faction",
+      "name": "Hart Staff",
+      "text": "Hart Staff run the shop and the Friday readings. They will not lend the roof key to someone they have not met twice."
+    },
+    {
+      "id": "romcom.rule.corner_table",
+      "kind": "rule",
+      "name": "The corner table is spoken for",
+      "text": "After 8 a.m. the June Cafe corner table belongs to the regulars. Sitting there uninvited starts a conversation, not a fight."
+    },
+    {
+      "id": "romcom.rule.roof_code",
+      "kind": "rule",
+      "name": "Lily Roof uses the shop year",
+      "text": "Lily Roof opens with the code 1998. Hart Staff still expect a person to ask before using it."
+    },
+    {
+      "id": "romcom.rule.hopeful_end",
+      "kind": "rule",
+      "name": "The week can still turn kind",
+      "text": "Misunderstandings in this neighborhood can be repaired. A cruel ending that leaves both leads alone is out of bounds."
+    }
+  ]
+}

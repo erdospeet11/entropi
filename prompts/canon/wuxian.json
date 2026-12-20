@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "id": "wuxian.place.cloud_steps",
+      "kind": "place",
+      "name": "Cloud Steps",
+      "text": "Cloud Steps climb to the White Pine Sect gate. Disciples without a token stop at the ninth landing."
+    },
+    {
+      "id": "wuxian.place.reed_ferry",
+      "kind": "place",
+      "name": "Reed Ferry",
+      "text": "Reed Ferry crosses the lower river below the mountain. The boatman poles only for passengers who bow first."
+    },
+    {
+      "id": "wuxian.place.ash_terrace",
+      "kind": "place",
+      "name": "Ash Terrace",
+      "text": "Ash Terrace is the outer training yard of White Pine. Night sparring there is forbidden without a master present."
+    },
+    {
+      "id": "wuxian.faction.white_pine",
+      "kind": "faction",
+      "name": "White Pine Sect",
+      "text": "White Pine Sect holds Cloud Steps and Ash Terrace. Inner disciples wear a pine-needle pin on the left collar."
+    },
+    {
+      "id": "wuxian.faction.river_blades",
+      "kind": "faction",
+      "name": "River Blades",
+      "text": "The River Blades are a wandering school that uses Reed Ferry as a meeting place. They do not kneel to White Pine."
+    },
+    {
+      "id": "wuxian.rule.ninth_landing",
+      "kind": "rule",
+      "name": "No token, stop at the ninth landing",
+      "text": "Cloud Steps past the ninth landing require a White Pine token. Forcing the gate is a challenge to the sect."
+    },
+    {
+      "id": "wuxian.rule.ferry_bow",
+      "kind": "rule",
+      "name": "Bow before the Reed Ferry",
+      "text": "The Reed Ferry boatman poles only after a passenger bows. Coin alone does not move the boat."
+    },
+    {
+      "id": "wuxian.rule.night_sparring",
+      "kind": "rule",
+      "name": "No night sparring without a master",
+      "text": "Ash Terrace forbids night sparring unless a master is present. A broken rule is answered by the discipline hall."
+    }
+  ]
+}

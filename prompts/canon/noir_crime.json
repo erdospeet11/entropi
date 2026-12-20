@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "id": "noir_crime.place.harbor_nine",
+      "kind": "place",
+      "name": "Harbor Nine",
+      "text": "Harbor Nine is the closed pier at the south docks. Night watchmen there take envelopes, not questions."
+    },
+    {
+      "id": "noir_crime.place.sable_diner",
+      "kind": "place",
+      "name": "Sable Diner",
+      "text": "Sable Diner stays open past two. The back booth faces the kitchen door and the alley."
+    },
+    {
+      "id": "noir_crime.place.city_hall_annex",
+      "kind": "place",
+      "name": "City Hall Annex",
+      "text": "The City Hall Annex keeps property files that never reach the public counter."
+    },
+    {
+      "id": "noir_crime.faction.dock_local",
+      "kind": "faction",
+      "name": "Dock Local 12",
+      "text": "Dock Local 12 controls night loading at Harbor Nine. A Local card gets a person past the gate."
+    },
+    {
+      "id": "noir_crime.faction.annex_clerks",
+      "kind": "faction",
+      "name": "Annex Clerks",
+      "text": "The Annex Clerks move deeds for the waterfront families. They do not testify."
+    },
+    {
+      "id": "noir_crime.rule.pier_closed",
+      "kind": "rule",
+      "name": "Harbor Nine is closed to the public",
+      "text": "Harbor Nine is posted closed. Anyone on the pier at night is there by arrangement."
+    },
+    {
+      "id": "noir_crime.rule.files_stay",
+      "kind": "rule",
+      "name": "Annex files do not leave the building",
+      "text": "City Hall Annex files cannot be checked out. Copies made off the premises are treated as stolen."
+    },
+    {
+      "id": "noir_crime.rule.diner_tab",
+      "kind": "rule",
+      "name": "Sable tabs are cash",
+      "text": "Sable Diner takes cash only. A tab left unpaid is collected by the kitchen, not the police."
+    }
+  ]
+}

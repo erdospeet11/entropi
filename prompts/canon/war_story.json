@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "id": "war_story.place.ridge_cut",
+      "kind": "place",
+      "name": "Ridge Cut",
+      "text": "Ridge Cut is the sunken road below Hill 42. Machine-gun fire from the orchard covers the eastern lip."
+    },
+    {
+      "id": "war_story.place.orchard_aid",
+      "kind": "place",
+      "name": "Orchard Aid Station",
+      "text": "The Orchard Aid Station is a stone barn behind the ridge. Stretchers enter from the west wall only."
+    },
+    {
+      "id": "war_story.place.mill_crossing",
+      "kind": "place",
+      "name": "Mill Crossing",
+      "text": "Mill Crossing is the plank bridge over the race. The mill wheel is jammed, and the water runs high after rain."
+    },
+    {
+      "id": "war_story.faction.kestrel_company",
+      "kind": "faction",
+      "name": "Kestrel Company",
+      "text": "Kestrel Company holds Ridge Cut. Their runner uses a blue cloth on the left arm after dusk."
+    },
+    {
+      "id": "war_story.faction.field_aid",
+      "kind": "faction",
+      "name": "Field Aid",
+      "text": "Field Aid staffs the orchard barn. They treat anyone brought to the west wall, including prisoners."
+    },
+    {
+      "id": "war_story.rule.west_wall",
+      "kind": "rule",
+      "name": "Aid station entry is the west wall",
+      "text": "The Orchard Aid Station takes stretchers only through the west wall. The east door opens onto the orchard guns."
+    },
+    {
+      "id": "war_story.rule.blue_cloth",
+      "kind": "rule",
+      "name": "Kestrel runners wear blue after dusk",
+      "text": "After dusk, a Kestrel runner is known by a blue cloth on the left arm. No other mark is recognized."
+    },
+    {
+      "id": "war_story.rule.mill_high_water",
+      "kind": "rule",
+      "name": "Mill Crossing floods after rain",
+      "text": "Mill Crossing is unsafe when the race is high. A loaded cart cannot cross in flood water."
+    }
+  ]
+}

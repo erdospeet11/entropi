@@ -1,6 +1,8 @@
-import type { GameState, GenreBrief } from '#lib/session.ts';
+import { retrieveCanon, type GameState, type GenreBrief } from '#lib/session.ts';
 import { withEngine } from '#lib/webllm/engine.ts';
 import { parseTurnReply, VISUAL_KEYS, type TurnPayload } from '#lib/webllm/reply.ts';
+
+const OPENING_ACTION = 'Write the opening scene';
 
 export type { TurnPayload };
 
@@ -75,9 +77,17 @@ async function complete(
 	const stub = e2eReply(opening);
 	if (stub) return stub;
 	try {
+		const lookup = await retrieveCanon(
+			genre.id,
+			opening ? OPENING_ACTION : action,
+			state.location
+		);
 		return await withEngine(async (engine) => {
 			const messages = [
-				{ role: 'system' as const, content: instructions(state, genre, opening) },
+				{
+					role: 'system' as const,
+					content: instructions(state, genre, opening, lookup.prompt_lines)
+				},
 				...history.slice(-6).map((line) => ({
 					role: line.role === 'player' ? ('user' as const) : ('assistant' as const),
 					content: line.text
@@ -104,7 +114,12 @@ async function complete(
 	}
 }
 
-function instructions(state: GameState, genre: GenreBrief, opening: boolean): string {
+function instructions(
+	state: GameState,
+	genre: GenreBrief,
+	opening: boolean,
+	canonLines: string[]
+): string {
 	const carried = state.inventory.join(', ') || 'nothing';
 	const pictures = VISUAL_KEYS.join(', ');
 	const required = genre.required_elements.join('; ');
@@ -122,7 +137,8 @@ function instructions(state: GameState, genre: GenreBrief, opening: boolean): st
 		`Genre: ${genre.name}.`,
 		`tone_guidelines: ${genre.tone_guidelines}`,
 		`required_elements: ${required}`,
-		`forbidden_elements: ${forbidden}`
+		`forbidden_elements: ${forbidden}`,
+		...canonLines
 	];
 	if (opening) {
 		lines.push(
